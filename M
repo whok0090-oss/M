@@ -1,0 +1,127 @@
+
+-- Lucky Block Tower Ultimate
+-- White & Grey Mobile GUI
+-- Client-side utility edition
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+local Player = Players.LocalPlayer
+
+local GUI = Instance.new("ScreenGui")
+GUI.Name = "LuckyBlockUltimate"
+GUI.ResetOnSpawn = false
+GUI.Parent = game:GetService("CoreGui")
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 340, 0, 390)
+Main.Position = UDim2.new(0.5, -170, 0.5, -195)
+Main.BackgroundColor3 = Color3.fromRGB(238,238,238)
+Main.Parent = GUI
+
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0,12)
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1,0,0,45)
+Title.BackgroundColor3 = Color3.fromRGB(210,210,210)
+Title.Text = "LUCKY BLOCK TOWER"
+Title.TextColor3 = Color3.fromRGB(35,35,35)
+Title.TextSize = 17
+Title.Font = Enum.Font.GothamBold
+Title.Parent = Main
+
+local function Button(name, position, callback)
+    local B = Instance.new("TextButton")
+    B.Size = UDim2.new(0,145,0,38)
+    B.Position = position
+    B.BackgroundColor3 = Color3.fromRGB(255,255,255)
+    B.TextColor3 = Color3.fromRGB(35,35,35)
+    B.Text = name
+    B.TextSize = 13
+    B.Font = Enum.Font.GothamBold
+    B.Parent = Main
+    Instance.new("UICorner", B).CornerRadius = UDim.new(0,8)
+    B.MouseButton1Click:Connect(callback)
+    return B
+end
+
+local function Character()
+    return Player.Character
+end
+
+Button("INFINITE JUMP", UDim2.new(0,15,0,65), function()
+    -- Toggle infinite jump
+    _G.InfiniteJump = not _G.InfiniteJump
+end)
+
+UIS.JumpRequest:Connect(function()
+    if _G.InfiniteJump then
+        local Humanoid = Character() and
+            Character():FindFirstChildOfClass("Humanoid")
+        if Humanoid then
+            Humanoid:ChangeState(
+                Enum.HumanoidStateType.Jumping
+            )
+        end
+    end
+end)
+
+Button("SPEED BOOST", UDim2.new(0,175,0,65), function()
+    local H = Character() and
+        Character():FindFirstChildOfClass("Humanoid")
+    if H then
+        H.WalkSpeed = 32
+    end
+end)
+
+Button("NORMAL SPEED", UDim2.new(0,15,0,110), function()
+    local H = Character() and
+        Character():FindFirstChildOfClass("Humanoid")
+    if H then
+        H.WalkSpeed = 16
+    end
+end)
+
+Button("HIGH JUMP", UDim2.new(0,175,0,110), function()
+    local H = Character() and
+        Character():FindFirstChildOfClass("Humanoid")
+    if H then
+        H.JumpPower = 100
+    end
+end)
+
+Button("ANTI-RAGDOLL RECOVERY", UDim2.new(0,15,0,155), function()
+    local H = Character() and
+        Character():FindFirstChildOfClass("Humanoid")
+    if H then
+        H:ChangeState(Enum.HumanoidStateType.GettingUp)
+    end
+end)
+
+Button("SHOW COMMANDS", UDim2.new(0,175,0,155), function()
+    print(";speed 32")
+    print(";jump 100")
+    print(";normal")
+    print(";antirag")
+    print(";hide")
+end)
+
+Button("HIDE GUI", UDim2.new(0,15,0,200), function()
+    Main.Visible = false
+end)
+
+local Open = Instance.new("TextButton")
+Open.Size = UDim2.new(0,90,0,40)
+Open.Position = UDim2.new(0,15,0.5,0)
+Open.Text = "OPEN GUI"
+Open.BackgroundColor3 = Color3.fromRGB(220,220,220)
+Open.TextColor3 = Color3.fromRGB(30,30,30)
+Open.Parent = GUI
+Instance.new("UICorner", Open).CornerRadius = UDim.new(0,10)
+
+Open.MouseButton1Click:Connect(function()
+    Main.Visible = true
+end)
+
+print("Lucky Block Tower Ultimate loaded!")
